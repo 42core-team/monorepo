@@ -27,6 +27,7 @@ inline constexpr std::string_view cores_destroyed = "cores_destroyed";
 inline constexpr std::string_view deposits_destroyed = "deposits_destroyed";
 inline constexpr std::string_view gempiles_destroyed = "gempiles_destroyed"; // picked up
 inline constexpr std::string_view walls_destroyed = "walls_destroyed";
+inline constexpr std::string_view walls_decayed = "walls_decayed"; // walls that reached 0 hp through decay, also counted in walls_destroyed
 
 inline constexpr std::string_view gems_transferred = "gems_transferred";
 inline constexpr std::string_view tiles_traveled = "tiles_traveled";

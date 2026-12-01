@@ -73,6 +73,21 @@
       "minimum": 0,
       "maximum": 10000000
     },
+    "wallDecayStartTick": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "wallDecayInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "wallDecayAmount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
     "worldGenerator": {
       "type": "string",
       "enum": [

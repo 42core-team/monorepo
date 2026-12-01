@@ -311,6 +311,9 @@ static GameConfig parseGameConfig()
 	config.initialGems = j.at("initialGems").get<unsigned int>();
 
 	config.wallHp = j.at("wallHp").get<unsigned int>();
+	config.wallDecayStartTick = j.value("wallDecayStartTick", 0u);
+	config.wallDecayInterval = j.value("wallDecayInterval", 0u);
+	config.wallDecayAmount = j.value("wallDecayAmount", 0u);
 
 	std::string wgType = j.at("worldGenerator").get<std::string>();
 	if (wgType == "jigsaw")

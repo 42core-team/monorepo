@@ -10,6 +10,9 @@
 	"coreHp": 99,
 	"initialGems": 300,
 	"wallHp": 77,
+	"wallDecayStartTick": 0,
+	"wallDecayInterval": 0,
+	"wallDecayAmount": 0,
 	"worldGenerator": "sparse",
 	"worldGeneratorConfig": {
 		"depositCount": 20,

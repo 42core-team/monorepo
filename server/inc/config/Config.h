@@ -38,6 +38,9 @@ struct GameConfig
 	unsigned int initialGems;
 
 	unsigned int wallHp;
+	unsigned int wallDecayStartTick; // first tick walls decay
+	unsigned int wallDecayInterval;	 // ticks between decay steps; 0 = no decay
+	unsigned int wallDecayAmount;	 // hp each wall loses per decay step; 0 = no decay
 
 	unsigned int maxComponentsPerUnit;
 	unsigned int defaultUnitCost;
