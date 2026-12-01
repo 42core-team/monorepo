@@ -51,6 +51,9 @@ type Config struct {
 	CoreHp                  uint             `json:"coreHp"`                  // initial hit points of cores
 	InitialGems             uint             `json:"initialGems"`             // gems each core starts with
 	WallHp                  uint             `json:"wallHp"`                  // initial hit points of walls
+	WallDecayStartTick      uint             `json:"wallDecayStartTick"`      // first tick at which walls decay
+	WallDecayInterval       uint             `json:"wallDecayInterval"`       // ticks between wall decay steps; 0 means walls never decay
+	WallDecayAmount         uint             `json:"wallDecayAmount"`         // hit points each wall loses per decay step; 0 means walls never decay
 	WorldGenerator          string           `json:"worldGenerator"`          // name of the world generator
 	WorldGeneratorConfig    json.RawMessage  `json:"worldGeneratorConfig"`    // raw world generator settings
 	Components              ComponentsConfig `json:"components"`              // unit components and rules
