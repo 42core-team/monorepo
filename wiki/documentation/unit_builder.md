@@ -8,7 +8,7 @@ Units are built from components. Each component affects multiple properties. A p
 
 After that, scroll to the bottom, and copy the unit creation line for your language into your code, which will look something like this:
 
-::: code-group labels=[C, Go]
+::: code-group labels=[C, Go, Rust]
 
 ```c
 core_action_createUnit("Warrior", "combat", "health", NULL);
@@ -16,6 +16,10 @@ core_action_createUnit("Warrior", "combat", "health", NULL);
 
 ```go
 core.CreateUnit("Warrior", "combat", "health")
+```
+
+```rust
+let _ = act.create_unit("Warrior", &["combat", "health"]);
 ```
 
 :::
@@ -33,6 +37,14 @@ After the unit spawns, its component IDs are in `unit->s_unit.components` and it
 The first argument is the unit's name. Pass an empty string to receive a generated name. Every following argument is a component ID from the builder. See [`CreateUnit`](reference/go/actions/CreateUnit).
 
 After the unit spawns, call `data, err := unit.UnitData()` and handle the error first. Then read its component IDs in `data.Components` and its finished properties in `data.Properties`. Its current health, carried gems, and cooldown are in `unit.Hp`, `data.Gems`, and `data.ActionCooldown`.
+
+:::
+
+::: lang rust
+
+The first argument is the unit's name. Pass an empty string to receive a generated name. The second argument is a slice of the component IDs from the builder. See [`create_unit`](reference/rust/actions/CreateUnit).
+
+After the unit spawns, call `unit.unit()` and handle the `None` case first. Then read its component IDs in `data.components` and its finished properties in `data.properties`. Its current health, carried gems, and cooldown are in `unit.hp`, `data.gems`, and `data.action_cooldown`.
 
 :::
 

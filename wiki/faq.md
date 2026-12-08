@@ -14,6 +14,12 @@ sidebarTitle: "FAQ"
 
 :::
 
+::: lang rust
+
+> Norminette is a style guide for C, so it doesn't apply to Rust either. We do recommend formatting your code with `cargo fmt`, which most editors run on save.
+
+:::
+
 ### 🔧 Where can I see the implementation of the client library?
 
 > Check out [our GitHub](https://github.com/42core-team) to see all of the CORE source code - it may give you an easy starting point for some functionalities.
@@ -27,6 +33,12 @@ sidebarTitle: "FAQ"
 ::: lang go
 
 > The Go client library lives in [`bots/go/client_lib`](https://github.com/42core-team/monorepo/tree/dev/bots/go/client_lib) on our GitHub (careful: the latest version might not match the CORE version you are playing. Check the releases). In your editor, go to the definition of any `core.` function to read its source and documentation. The easiest option, however, is to use the wiki, which contains all the relevant information and more.
+
+:::
+
+::: lang rust
+
+> The Rust client library is the crate `core_lib` and lives in [`bots/rust/client_lib`](https://github.com/42core-team/monorepo/tree/dev/bots/rust/client_lib) on our GitHub (careful: the latest version might not match the CORE version you are playing. Check the releases). In your editor, go to the definition of any `core_lib` item to read its source and documentation, or run `cargo doc --open` in that folder. The easiest option, however, is to use the wiki, which contains all the relevant information and more.
 
 :::
 
@@ -71,6 +83,12 @@ sidebarTitle: "FAQ"
 ::: lang go
 
 > You can do both of those things via the [attack action](reference/go/actions/Attack). Just stand next to the object with a unit that can attack that object type.
+
+:::
+
+::: lang rust
+
+> You can do both of those things via the [attack action](reference/rust/actions/Attack). Just stand next to the object with a unit that can attack that object type.
 
 :::
 

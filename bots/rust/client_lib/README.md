@@ -33,8 +33,7 @@ Add the crate with a path dependency, as the template bots in `bots/rust/bot` do
 core_lib = { path = "../../client_lib" }
 ```
 
-The package is called `core_lib` and not `core`, because `core` is the name of Rust's built-in
-crate. It depends only on `serde` and `serde_json`. The minimum supported Rust version is 1.85.
+The package is called `core_lib` because `core` is the name of Rust's built-in crate. It depends only on `serde` and `serde_json`. The minimum supported Rust version is 1.85.
 
 ## How it behaves
 
@@ -59,8 +58,8 @@ crate. It depends only on `serde` and `serde_json`. The minimum supported Rust v
 
 ## Differences from the Go client
 
-- `Object::data` (free storage for bots) does not exist; keep your own state in the closure or
-  a struct that you pass to `start_game`.
+- `Object::data` (free storage for bots) does not exist; keep your own state in a struct that
+  the tick closure captures, and key it by object `id`.
 - Distances are `u64`, counts are `usize`, and IDs, teams and coordinates are `u32`.
 - Objects are stored by value in `Game::objects`; look them up with the `Game` methods.
 
