@@ -72,35 +72,46 @@ impl Position {
 }
 
 /// The properties of a unit, derived from the default unit properties and the
-/// modifications of its components.
+/// modifications of its components. The server sums signed integers; values
+/// that do not fit a field are clamped, so negative values of the unsigned
+/// fields read as 0.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
 #[serde(default)]
 pub struct UnitProperties {
     /// Hit points at spawn.
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub hp: u32,
     /// Ticks between actions, before the gem penalty; may be negative.
     #[serde(rename = "baseActionCooldown")]
+    #[serde(deserialize_with = "crate::saturate::de_i32")]
     pub base_action_cooldown: i32,
     /// Carried gems that add one tick of action cooldown.
     #[serde(rename = "gemsPerCooldownStep")]
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub gems_per_cooldown_step: u32,
     /// Maximum number of carried gems.
     #[serde(rename = "maxGems")]
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub max_gems: u32,
     /// Percentage removed from incoming damage; may be outside `0..=100`.
     #[serde(rename = "damageReductionPercent")]
+    #[serde(deserialize_with = "crate::saturate::de_i32")]
     pub damage_reduction_percent: i32,
     /// Damage dealt to cores.
     #[serde(rename = "damageCore")]
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub damage_core: u32,
     /// Damage dealt to units.
     #[serde(rename = "damageUnit")]
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub damage_unit: u32,
     /// Damage dealt to deposits and walls.
     #[serde(rename = "damageObject")]
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub damage_object: u32,
     /// Spawn cooldown the core gets after creating this unit.
     #[serde(rename = "postSpawnCoreCooldown")]
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub post_spawn_core_cooldown: u32,
 }
 

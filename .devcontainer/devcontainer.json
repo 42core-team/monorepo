@@ -22,7 +22,8 @@
 				"ms-vscode.vscode-typescript-tslint-plugin",
 				"GitHub.copilot",
 				"twxs.cmake",
-				"golang.go"
+				"golang.go",
+				"rust-lang.rust-analyzer"
 			]
 		}
 	},

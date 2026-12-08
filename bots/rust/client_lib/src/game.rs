@@ -71,7 +71,9 @@ impl Game {
         let size = self.config.grid_size as usize;
         if self.indexed_objects == self.objects.len() && self.index.len() == size * size {
             let i = self.index[pos.y as usize * size + pos.x as usize]?;
-            return self.objects.get(i).filter(|o| o.pos == pos);
+            if let Some(obj) = self.objects.get(i).filter(|o| o.pos == pos) {
+                return Some(obj);
+            }
         }
         self.objects.iter().find(|o| o.pos == pos)
     }

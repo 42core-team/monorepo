@@ -12,6 +12,7 @@ pub struct ComponentPropertyModification {
     /// Name of the modified property.
     pub name: String,
     /// Amount added to the property.
+    #[serde(deserialize_with = "crate::saturate::de_i32")]
     pub modification: i32,
 }
 
@@ -25,8 +26,10 @@ pub struct Component {
     /// Property modifications.
     pub properties: Vec<ComponentPropertyModification>,
     /// Gems added to the unit cost.
+    #[serde(deserialize_with = "crate::saturate::de_u32")]
     pub cost: u32,
     /// Used by the visualizer only.
+    #[serde(deserialize_with = "crate::saturate::de_i32")]
     pub visualizer_asset_priority: i32,
     /// Used by the visualizer only.
     pub visualizer_asset_path: String,

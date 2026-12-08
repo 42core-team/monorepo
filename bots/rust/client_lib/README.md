@@ -3,8 +3,8 @@
 The official Rust client library for writing bots for the [CORE](https://coregame.sh) game.
 A bot connects to the game server over TCP and talks newline-delimited JSON; this crate hides
 that behind a small API. It mirrors the Go client library (`bots/go/client_lib`) and the C
-client, with one difference: Rust has no good way to share one process-wide game, so the tick
-callback receives the game state (`&Game`) and an action sink (`&mut Actions`) as arguments.
+client. Unlike them, it avoids global state: the tick callback receives the game state (`&Game`)
+and an action sink (`&mut Actions`) as arguments.
 
 ## A minimal bot
 
@@ -61,6 +61,8 @@ The package is called `core_lib` because `core` is the name of Rust's built-in c
 - `Object::data` (free storage for bots) does not exist; keep your own state in a struct that
   the tick closure captures, and key it by object `id`.
 - Distances are `u64`, counts are `usize`, and IDs, teams and coordinates are `u32`.
+- `Actions::travel` orders equally distant tiles by index in its priority queue, where Go
+  orders by distance only. Routes are deterministic, and may differ from Go in ties.
 - Objects are stored by value in `Game::objects`; look them up with the `Game` methods.
 
 ## Development

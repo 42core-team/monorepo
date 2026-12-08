@@ -47,7 +47,7 @@ where
 
     loop {
         let (queued, debug_data) = actions.take_packet();
-        conn.send_json(
+        conn.send_actions(
             &ClientPacket {
                 actions: &queued,
                 debug_data: &debug_data,

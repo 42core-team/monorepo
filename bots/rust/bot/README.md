@@ -24,8 +24,8 @@ Like the C library, it reads the team ID from the first program argument.
 The callback gets the current state as `&Game` (read objects with
 `game.object_by_id`, `game.objects_filter`, `game.nearest_object`, ...) and
 queues actions on `act` (`act.create_unit`, `act.travel`, `act.attack`, ...).
-Only one game runs per process. Run `cargo doc --open` in
-`bots/rust/client_lib` for the full API documentation.
+Only one game runs per process. Run `cargo doc -p core_lib --open` in
+`my-core-bot` for the full API documentation.
 
 ### 📚 Useful Links
 - **Official CORE Wiki**: [coregame.sh/wiki](https://coregame.sh/wiki)

@@ -206,3 +206,17 @@ fn debug_mode_plays_the_same_game() {
     start_game_with(config, |_: &Game, _: &mut Actions| {}).unwrap();
     assert_eq!(server.join().unwrap().packets.len(), 2);
 }
+
+#[test]
+fn a_dead_core_with_negative_hp_ends_the_game_as_won() {
+    let _turn = serial();
+    let tick2 = r#"{"tick":2,"objects":[{"id":2,"hp":-2}]}"#;
+    let (config, server) = fake_server(CONFIG, vec![TICK1.into(), tick2.into()]);
+    let mut last_hp = None;
+    start_game_with(config, |game: &Game, _: &mut Actions| {
+        last_hp = game.object_by_id(2).map(|o| o.hp);
+    })
+    .unwrap();
+    assert_eq!(server.join().unwrap().packets.len(), 2);
+    assert_eq!(last_hp, Some(0));
+}

@@ -38,7 +38,7 @@ sidebarTitle: "FAQ"
 
 ::: lang rust
 
-> The Rust client library is the crate `core_lib` and lives in [`bots/rust/client_lib`](https://github.com/42core-team/monorepo/tree/dev/bots/rust/client_lib) on our GitHub (careful: the latest version might not match the CORE version you are playing. Check the releases). In your editor, go to the definition of any `core_lib` item to read its source and documentation, or run `cargo doc --open` in that folder. The easiest option, however, is to use the wiki, which contains all the relevant information and more.
+> The Rust client library is the crate `core_lib` and lives in [`bots/rust/client_lib`](https://github.com/42core-team/monorepo/tree/dev/bots/rust/client_lib) on our GitHub (careful: the latest version might not match the CORE version you are playing. Check the releases). In your editor, go to the definition of any `core_lib` item to read its source and documentation, or run `cargo doc -p core_lib --open` in your bot folder (`my-core-bot`). The easiest option, however, is to use the wiki, which contains all the relevant information and more.
 
 :::
 

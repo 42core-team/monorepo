@@ -156,13 +156,60 @@ fn position_index_follows_updates() {
 }
 
 #[test]
-fn malformed_and_negative_values_fail_to_parse() {
+fn malformed_values_fail_to_parse() {
     assert!(matches!(
         GameTick::parse("{bad json}"),
         Err(Error::Protocol { .. })
     ));
-    assert!(GameTick::parse(r#"{"tick":1,"objects":[{"id":1,"hp":-3}]}"#).is_err());
     assert!(GameTick::parse(r#"{"tick":-1}"#).is_err());
+    assert!(GameTick::parse(r#"{"tick":1,"objects":[{"id":1,"hp":"x"}]}"#).is_err());
+}
+
+#[test]
+fn negative_hp_of_a_dead_core_saturates_to_zero() {
+    let mut g = Game::default();
+    apply(
+        &mut g,
+        r#"{"tick":1,"objects":[{"id":2,"type":0,"hp":50,"teamId":2}]}"#,
+    )
+    .unwrap();
+    apply(&mut g, r#"{"tick":2,"objects":[{"id":2,"hp":-2}]}"#).unwrap();
+    assert_eq!(g.objects[0].hp, 0);
+    assert!(!g.objects[0].is_alive());
+    g.my_team_id = 1;
+    apply(
+        &mut g,
+        r#"{"tick":3,"objects":[{"id":1,"type":0,"hp":10,"teamId":1}]}"#,
+    )
+    .unwrap();
+    assert!(crate::result::is_game_over(&g));
+    assert_eq!(crate::result::result_message(&g), "Game over! You won!");
+}
+
+#[test]
+fn negative_and_huge_values_saturate() {
+    let mut g = Game::default();
+    apply(&mut g, r#"{"tick":1,"objects":[{"id":1,"type":1,"hp":-1,"gems":-5,"ActionCooldown":4294967295,"properties":{"damageUnit":-3,"baseActionCooldown":-7,"maxGems":99999999999,"damageReductionPercent":-99999999999}}]}"#).unwrap();
+    let unit = &g.objects[0];
+    let data = unit.unit_data().unwrap();
+    assert_eq!(unit.hp, 0);
+    assert_eq!(data.gems, 0);
+    assert_eq!(data.action_cooldown, i32::MAX);
+    assert_eq!(data.properties.damage_unit, 0);
+    assert_eq!(data.properties.base_action_cooldown, -7);
+    assert_eq!(data.properties.max_gems, u32::MAX);
+    assert_eq!(data.properties.damage_reduction_percent, i32::MIN);
+}
+
+#[test]
+fn negative_cooldown_is_kept() {
+    let mut g = Game::default();
+    apply(
+        &mut g,
+        r#"{"tick":1,"objects":[{"id":1,"type":1,"ActionCooldown":-2000000000000}]}"#,
+    )
+    .unwrap();
+    assert_eq!(g.objects[0].unit_data().unwrap().action_cooldown, i32::MIN);
 }
 
 #[test]

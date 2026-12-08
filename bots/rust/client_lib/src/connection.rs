@@ -65,10 +65,25 @@ impl Connection {
     /// ends before a newline is an `UnexpectedEof` error.
     pub fn read_line(&mut self, context: &'static str) -> Result<String, Error> {
         let mut line = String::new();
-        let n = self
-            .reader
-            .read_line(&mut line)
-            .map_err(Error::io(context))?;
+        let n = match self.reader.read_line(&mut line) {
+            Ok(n) => n,
+            Err(e)
+                if matches!(
+                    e.kind(),
+                    io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+                ) =>
+            {
+                let message = format!(
+                    "no message from the server for {} seconds",
+                    SOCKET_READ_TIMEOUT.as_secs()
+                );
+                return Err(Error::Io {
+                    context,
+                    source: io::Error::new(e.kind(), message),
+                });
+            }
+            Err(e) => return Err(Error::io(context)(e)),
+        };
         if n == 0 || !line.ends_with('\n') {
             let eof = io::Error::new(io::ErrorKind::UnexpectedEof, "connection closed by server");
             return Err(Error::Io {
@@ -90,6 +105,17 @@ impl Connection {
 
     /// Serializes `value` and sends it as one line.
     pub fn send_json<T: serde::Serialize>(
+        &mut self,
+        value: &T,
+        context: &'static str,
+    ) -> Result<(), Error> {
+        let data = serde_json::to_string(value).map_err(Error::protocol(context))?;
+        self.send(&data, context)
+    }
+
+    /// Like [`Connection::send_json`], but in debug mode also prints the
+    /// serialized actions. Used for the per-tick packets, not for the login.
+    pub fn send_actions<T: serde::Serialize>(
         &mut self,
         value: &T,
         context: &'static str,

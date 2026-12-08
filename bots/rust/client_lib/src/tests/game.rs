@@ -100,3 +100,17 @@ fn object_by_id() {
     assert_eq!(g.object_by_id(9).unwrap().kind, ObjectType::Core);
     assert!(g.object_by_id(10).is_none());
 }
+
+#[test]
+fn object_at_pos_falls_back_to_a_scan_when_the_index_is_stale() {
+    let mut g = game(
+        3,
+        vec![wall(1, 0, 0, 1), wall(2, 1, 2, 1), wall(3, 1, 2, 1)],
+    );
+    // Same length, so the index looks fresh, but object 1 moved onto the tile
+    // that the index maps to object 2 and object 2 moved away.
+    g.objects[1].pos = Position::new(2, 2);
+    g.objects[0].pos = Position::new(1, 2);
+    g.objects[2].pos = Position::new(1, 2);
+    assert_eq!(g.object_at_pos(Position::new(1, 2)).unwrap().id, 1);
+}

@@ -340,8 +340,9 @@ jobs:
           fetch-depth: 1
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.91.0
           components: clippy, rustfmt
 
       - name: Check formatting (core_lib)
@@ -355,6 +356,15 @@ jobs:
       - name: Test (core_lib)
         working-directory: bots/rust/client_lib
         run: cargo test
+
+      - name: Install minimum supported Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.85"
+
+      - name: Check with the minimum supported Rust version (core_lib)
+        working-directory: bots/rust/client_lib
+        run: cargo +1.85 check --lib
 
       - name: Build template bot my-core-bot
         working-directory: bots/rust/bot/my-core-bot

@@ -11,9 +11,10 @@ impl Game {
     }
 
     /// Writes the current tick and an ASCII map of the board to standard
-    /// output. Each tile shows the first letter of its object type, upper
-    /// case for units and cores of team `my_team_id` and lower case for all
-    /// others, or a dot if it is empty.
+    /// output. Each tile shows the first letter of its object type, or a dot
+    /// if it is empty. Deposits, walls and gem piles are always `D`, `W` and
+    /// `G`. Cores and units are upper case (`C`, `U`) for team `my_team_id`
+    /// and lower case (`c`, `u`) for all others.
     pub fn print_field(&self) {
         print!("{}", self.field_text());
     }

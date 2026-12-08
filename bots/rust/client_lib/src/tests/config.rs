@@ -58,3 +58,17 @@ fn missing_fields_default() {
 fn negative_unsigned_values_are_rejected() {
     assert!(serde_json::from_str::<Config>(r#"{"gridSize":-1}"#).is_err());
 }
+
+#[test]
+fn negative_property_values_saturate() {
+    let config: Config = serde_json::from_str(
+        r#"{"components":{"unitDefaultProperties":{"hp":-4,"baseActionCooldown":-3,"maxGems":99999999999},"components":[{"id":"x","cost":-1,"properties":[{"name":"hp","modification":-99999999999}]}]}}"#,
+    )
+    .unwrap();
+    let props = &config.components.unit_default_properties;
+    assert_eq!((props.hp, props.base_action_cooldown), (0, -3));
+    assert_eq!(props.max_gems, u32::MAX);
+    let component = config.component_by_id("x").unwrap();
+    assert_eq!(component.cost, 0);
+    assert_eq!(component.properties[0].modification, i32::MIN);
+}
