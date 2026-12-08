@@ -28,5 +28,13 @@ RUN ARCH=$(dpkg --print-architecture) && \
 ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}"
 ENV GOPATH="/root/go"
 
+# Install Rust (rustup, system-wide like Go)
+ARG RUST_VERSION=1.91.0
+ENV RUSTUP_HOME="/usr/local/rustup"
+ENV CARGO_HOME="/usr/local/cargo"
+ENV PATH="/usr/local/cargo/bin:${PATH}"
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal \
+	--default-toolchain "${RUST_VERSION}" -c clippy -c rustfmt -c rust-src
+
 # Set default shell to zsh
 SHELL ["/bin/zsh", "-c"]

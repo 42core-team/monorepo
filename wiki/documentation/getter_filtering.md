@@ -1,6 +1,6 @@
 Filtering lets you pass in a custom function to some getter functions that decides whether an object should be included or not.
 
-::: code-group labels=[C, Go]
+::: code-group labels=[C, Go, Rust]
 
 ```c
 // Simple filter: return true only if obj is a deposit
@@ -34,6 +34,18 @@ if nearest := core.NearestObject(pos, isDeposit); nearest != nil {
 }
 ```
 
+```rust
+// Simple filter: return true only if obj is a deposit
+let is_deposit = |obj: &Object| obj.kind == ObjectType::Deposit;
+
+let pos = Position::new(5, 5); // search around this position
+
+// Use the filter with the nearest-object getter
+if let Some(nearest) = game.nearest_object(pos, is_deposit) {
+    println!("Nearest deposit at ({},{})", nearest.pos.x, nearest.pos.y);
+}
+```
+
 :::
 
 Here, the deposit check acts as the condition. The getter runs this check on every object in the game and returns the one closest to `(5,5)` that passes. This can be used with a large variety of different getter functions.
@@ -54,5 +66,19 @@ count := core.ObjectsFilterCount(isDeposit)
 ```
 
 A nil predicate returns no results from `ObjectsFilter` and `NearestObject`. `ObjectsFilterCount(nil)` is the exception: it counts every object. See the [Go getter reference](reference/go/getters/GameGetters).
+
+:::
+
+::: lang rust
+
+Conditions are ordinary Rust closures, so they can capture values such as a team ID or a position. The same condition works with every filter getter:
+
+```rust
+let is_deposit = |obj: &Object| obj.kind == ObjectType::Deposit; // as above
+let deposits = game.objects_filter(is_deposit);
+let count = game.objects_filter_count(Some(&is_deposit));
+```
+
+`objects_filter` and `nearest_object` take any `FnMut(&Object) -> bool`. `objects_filter_count` takes an `Option` of a reference to a closure, and `None` counts every object. See the [Rust getter reference](reference/rust/getters/GameGetters).
 
 :::

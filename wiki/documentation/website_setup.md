@@ -13,7 +13,8 @@ This page focuses on making sure your bot can run properly on the website. Other
 / (repo root)
 └─ my-core-bot/
    ├─ Makefile  (must build an executable named "bot")
-   ├─ src/      (C) or *.go files (Go)
+   ├─ src/      (C, Rust) or *.go files (Go)
+   ├─ Cargo.toml (Rust only)
    └─ ...
 </pre>
 

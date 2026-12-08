@@ -1,0 +1,12 @@
+[package]
+name = "gridmaster"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+core_lib = { path = "../../client_lib" }
+
+[profile.release]
+opt-level = 3
