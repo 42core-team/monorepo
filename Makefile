@@ -3,9 +3,9 @@
 .PHONY: require-vars
 
 require-vars:
-	@test -n "$(LANGUAGE)" || (echo "LANGUAGE is required (e.g. LANGUAGE=c) (c|go)" && exit 2)
+	@test -n "$(LANGUAGE)" || (echo "LANGUAGE is required (e.g. LANGUAGE=c) (c|go|rust)" && exit 2)
 	@test -n "$(STAGE)" || (echo "STAGE is required (dev|prod)" && exit 2)
-	@echo "$(LANGUAGE)" | grep -Eq '^(c|go)$$' || (echo "LANGUAGE must be c or go (got $(LANGUAGE))" && exit 2)
+	@echo "$(LANGUAGE)" | grep -Eq '^(c|go|rust)$$' || (echo "LANGUAGE must be c, go or rust (got $(LANGUAGE))" && exit 2)
 	@echo "$(STAGE)" | grep -Eq '^(dev|prod)$$' || (echo "STAGE must be dev or prod (got $(STAGE))" && exit 2)
 
 # -------------------- variables --------------------

@@ -1,0 +1,6 @@
+target/
+gridmaster
+
+# Editor/IDE
+.idea/
+.vscode/

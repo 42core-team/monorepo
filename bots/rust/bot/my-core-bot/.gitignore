@@ -1,0 +1,6 @@
+target/
+bot
+
+# Editor/IDE
+.idea/
+.vscode/
