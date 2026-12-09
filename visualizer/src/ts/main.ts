@@ -2,8 +2,6 @@ import { setupInfoPopupManager } from "./input_manager/infoPopupManager.js";
 import { setupRainbowMode } from "./input_manager/rainbowMode.js";
 import { loadSavedTheme } from "./input_manager/themeManager.js";
 
-const svgCanvas = document.getElementById("svg-canvas") as HTMLElement;
-
 window.addEventListener("DOMContentLoaded", async () => {
 	// load url parameters
 
@@ -52,32 +50,6 @@ window.addEventListener("DOMContentLoaded", async () => {
 	};
 	if (urlParams.has("autoplay") && urlParams.get("autoplay") === "full")
 		watchAndAdvance();
-
-	// svg layout height renderer
-
-	function updateSvgSize() {
-		const svgTop = svgCanvas.getBoundingClientRect().top;
-		const raw = window.innerHeight - svgTop - 10; // 10px as arbitrary padding to bottom
-
-		const gridSize =
-			Number(
-				getComputedStyle(document.documentElement)
-					.getPropertyValue("--grid-size")
-					.trim(),
-			) || 1;
-
-		// set size to a multiple of gridSize to avoid tiny gaps between object through breaking seams because of floating point calculation imprecision
-		const cell = Math.max(1, Math.floor(raw / gridSize));
-		const snapped = cell * gridSize;
-
-		document.documentElement.style.setProperty(
-			"--svg-canvas-scale",
-			`${snapped}px`,
-		);
-	}
-	window.addEventListener("resize", updateSvgSize);
-	window.addEventListener("load", updateSvgSize);
-	updateSvgSize();
 
 	// theme
 	loadSavedTheme();

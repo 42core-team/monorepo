@@ -298,6 +298,7 @@ export async function setupTimeManager() {
 	> = {
 		r: { action: () => skipStartButton.click(), button: skipStartButton },
 		s: { action: () => skipStartButton.click(), button: skipStartButton },
+		e: { action: () => skipEndButton.click(), button: skipEndButton },
 		ArrowRight: {
 			action: () => nextTickButton.click(),
 			button: nextTickButton,

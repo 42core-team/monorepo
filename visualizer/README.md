@@ -18,7 +18,7 @@ You can control the visualizer via query parameters. Multiple values are support
 | `autoplay` | `"off"`, `"start"` or `"full"` | `"off"` | `"start"` automatically starts playback when a replay loaded, `"full"` additionally moves on to next replay file after one finished, `"off"` does neither. |
 | `ui` | `"false"` or `"true"` | _shown_ | When `false`, hides all elements with class `.ui`. |
 | `theme` | `"light"` or `"dark"` | system/light | Sets theme, persisted to `localStorage["ui.theme"]`. |
-| `gridlines` | `"on"` \| `"off"` | `"on"` | Toggles grid rendering; persisted to `localStorage["ui.gridlines"]`. |
+| `gridlines` | `"on"` \| `"off"` | `"off"` | Toggles the 3D grid overlay; persisted to `localStorage["ui.gridlines"]`. |
 | `themeColor` | hex `RRGGBB` | `5a7cff` | Sets accent color; persisted to `localStorage["ui.themeColor"]` Don't include the # hashtag. |
 | `bgColor` | hex `RRGGBB` | derived from theme | Overrides the app background color. Don't include the # hashtag. Useful for embedding in iframes to match the parent page background. |
 | `suppress_version_warning` | `"true"` \| `"false"` | `"false"` | Stores preference in `localStorage["ui.suppressVersionWarning"]`. Hook into this in any version-check logic you add. |
@@ -44,6 +44,32 @@ Note: URL-encode `#` as `%23` in links.
 - Tournament finals fireworks:
 
 [http://localhost:4242/?mode=ELIMINATION\&round=5\&maxRounds=5](http://localhost:4242/?mode=ELIMINATION&round=5&maxRounds=5)
+
+
+## 3D Scene Controls
+
+The visualizer renders the replay as a realtime Three.js battlefield. The top
+bar still controls playback; the arena has its own camera and overlay controls.
+
+| Input | Action |
+|---|---|
+| Left drag | Orbit camera |
+| Right drag | Pan camera |
+| Mouse wheel | Zoom |
+| Click | Select object or tile |
+| Double click | Focus object or tile |
+| `H` | Reset camera |
+| `Y` | Toggle overview / tactical view |
+| `V` | Follow the current selection |
+| `P` | Cycle prediction paths: selected → all → off |
+| `X` | Toggle next-tick intent telegraphs |
+| `L` | Toggle core name labels |
+| `1` / `2` | Focus the orange / purple core |
+| `Esc` | Clear selection |
+
+Selected units show their known route (`debug_path`) plus the next-tick move.
+The `Intent` overlay draws attack beams, build ghosts and gem transfers for the
+upcoming tick, so the tactical situation stays readable while playing.
 
 
 ## Docker

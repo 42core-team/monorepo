@@ -1,22 +1,31 @@
 import { getGameConfig } from "../replay_loader/replayLoader";
 
-export async function ensureIcons() {
-	const svgCanvas = document.getElementById("svg-canvas") as SVGSVGElement;
-	if (!svgCanvas) throw new Error("svg-canvas not found");
+/**
+ * The 3D renderer no longer draws SVG units, but object tooltips still render
+ * the original SVG icons via `<use href="#icon-...">`. We therefore load the
+ * symbols into a hidden host SVG that stays in the document.
+ */
+export async function ensureIcons(): Promise<void> {
+	const host = document.getElementById(
+		"icon-sprite-host",
+	) as SVGSVGElement | null;
+	if (!host) {
+		console.warn("icon-sprite-host not found; tooltips will miss icons");
+		return;
+	}
 
 	let defsEl = document.getElementById("icon-sprite") as SVGDefsElement | null;
 	if (!defsEl) {
 		defsEl = document.createElementNS(
-			svgCanvas.namespaceURI,
+			host.namespaceURI,
 			"defs",
 		) as SVGDefsElement;
 		defsEl.id = "icon-sprite";
-		defsEl.classList.add("persistent");
-		svgCanvas.appendChild(defsEl);
+		host.appendChild(defsEl);
 	}
-	const ns = svgCanvas.namespaceURI;
+	const ns = host.namespaceURI;
 
-	const paths = [
+	const paths: Array<[string, string]> = [
 		["icon-core-1", "/assets/object-svgs/cores/1.svg"],
 		["icon-core-2", "/assets/object-svgs/cores/2.svg"],
 		["icon-deposit", "/assets/object-svgs/deposit.svg"],
