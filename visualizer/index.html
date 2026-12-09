@@ -17,9 +17,9 @@
 				var t = (o === 'dark' || o === 'light') ? o : (m ? 'dark' : 'light');
 				document.documentElement.setAttribute('data-theme', t);
 
-				// grid lines
+				// grid lines (default off — the 3D battlefield reads better without them)
 				var g = localStorage.getItem('ui.gridlines');
-				document.documentElement.setAttribute('data-gridlines', g === 'off' ? 'off' : 'on');
+				document.documentElement.setAttribute('data-gridlines', g === 'on' ? 'on' : 'off');
 			} catch (_) { }
 		})();
 	</script>
@@ -72,6 +72,23 @@
 			<li><kbd>F</kbd>: Toggle Fullscreen</li>
 			<li><kbd>T</kbd>: Toggle Dark/Light Mode</li>
 			<li><kbd>G</kbd>: Toggle Grid</li>
+		</ul>
+
+		<h3>3D Scene</h3>
+		<ul>
+			<li><kbd>Left Drag</kbd>: Orbit camera</li>
+			<li><kbd>Right Drag</kbd>: Pan camera</li>
+			<li><kbd>Wheel</kbd>: Zoom</li>
+			<li><kbd>Click</kbd>: Select object / tile</li>
+			<li><kbd>Double Click</kbd>: Focus object or tile</li>
+			<li><kbd>H</kbd>: Reset camera</li>
+			<li><kbd>Y</kbd>: Toggle overview / tactical view</li>
+			<li><kbd>V</kbd>: Follow selection</li>
+			<li><kbd>P</kbd>: Cycle prediction paths (selected → all → off)</li>
+			<li><kbd>X</kbd>: Toggle intent telegraphs</li>
+			<li><kbd>L</kbd>: Toggle team labels</li>
+			<li><kbd>1</kbd> / <kbd>2</kbd>: Focus orange / purple core</li>
+			<li><kbd>Esc</kbd>: Clear selection</li>
 		</ul>
 
 		<h3>Found a Bug?</h3>
@@ -179,13 +196,60 @@
 			</button>
 		</div>
 
-		<!-- SVG Output Canvas -->
+		<!-- Realtime 3D arena -->
 		<div class="game-area">
+			<canvas id="scene-canvas"></canvas>
+			<div class="scene-vignette" aria-hidden="true"></div>
+
 			<div class="teamName ui" id="team-one-name">Team One</div>
-			<svg id="svg-canvas" xmlns="http://www.w3.org/2000/svg"></svg>
 			<div class="teamName ui" id="team-two-name">Team Two</div>
+
+			<div id="scene-hint" class="scene-hint ui" role="status" aria-live="polite"></div>
+
+			<div id="scene-toolbar" class="scene-toolbar ui" role="toolbar" aria-label="3D scene controls">
+				<button class="scene-button" data-scene-action="home" title="Reset camera (H)" aria-label="Reset camera">
+					<span class="scene-button-icon">⌂</span>
+					<span class="scene-button-label">Home</span>
+				</button>
+				<button class="scene-button" id="scene-view-button" data-scene-action="view" title="Toggle tactical view (Y)" aria-label="Toggle tactical view">
+					<span class="scene-button-icon">◈</span>
+					<span class="scene-button-label">View · Overview</span>
+				</button>
+				<button class="scene-button" id="scene-paths-button" data-scene-action="paths" title="Cycle prediction paths (P)" aria-label="Cycle prediction paths">
+					<span class="scene-button-icon">➶</span>
+					<span class="scene-button-label">Paths · Selected</span>
+				</button>
+				<button class="scene-button" id="scene-intent-button" data-scene-action="intent" title="Toggle intent telegraphs (X)" aria-label="Toggle intent telegraphs">
+					<span class="scene-button-icon">✦</span>
+					<span class="scene-button-label">Intent · On</span>
+				</button>
+				<button class="scene-button" id="scene-labels-button" data-scene-action="labels" title="Toggle team labels (L)" aria-label="Toggle team labels">
+					<span class="scene-button-icon">Aa</span>
+					<span class="scene-button-label">Labels · On</span>
+				</button>
+				<button class="scene-button" id="scene-grid-button" data-scene-action="grid" title="Toggle grid overlay (G)" aria-label="Toggle grid overlay">
+					<span class="scene-button-icon">▦</span>
+					<span class="scene-button-label">Grid · Off</span>
+				</button>
+				<button class="scene-button" id="scene-follow-button" data-scene-action="follow" title="Follow selection (V)" aria-label="Follow selection">
+					<span class="scene-button-icon">◉</span>
+					<span class="scene-button-label">Follow</span>
+				</button>
+			</div>
+
+			<div id="selection-panel" class="selection-panel ui"></div>
+
+			<div class="scene-controls-hint ui">
+				<span><b>LMB</b> orbit</span>
+				<span><b>RMB</b> pan</span>
+				<span><b>Wheel</b> zoom</span>
+				<span><b>Dbl-click</b> focus</span>
+			</div>
 		</div>
 		<div id="tooltip"></div>
+
+		<!-- Hidden sprite host: object tooltips still use SVG icons -->
+		<svg id="icon-sprite-host" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>
 
 		<!-- Win Display -->
 		<div id="win-display-box" class="win-display">

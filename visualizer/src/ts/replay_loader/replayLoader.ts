@@ -3,8 +3,8 @@ import {
 	setPlaybackSpeed,
 } from "../input_manager/timeManager";
 import { ensureIcons } from "../renderer/iconManager";
-import { getTeamIndex } from "../renderer/objectRenderer";
 import { setupRenderer } from "../renderer/renderer";
+import { getTeamIndex } from "../renderer3d/teams";
 import type { TickAction } from "./action";
 import type { GameConfig } from "./config";
 import type { TickObject } from "./object";
@@ -317,8 +317,8 @@ async function resetReplay(reason: string = "reset"): Promise<void> {
 	replayLoader = newReplayLoader;
 	tempStateCache = null;
 	resetTimeManager();
-	setupRenderer();
-	ensureIcons();
+	await setupRenderer();
+	void ensureIcons();
 	updateWinDisplayEmojis();
 	if (isDynamicSpeedEnabled()) {
 		setPlaybackSpeed(computeDynamicSpeed(totalReplayTicks));
